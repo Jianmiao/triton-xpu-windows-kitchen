@@ -1,0 +1,40 @@
+{
+  "_note": "RedmiBook Pro 14 / Intel Arc iGPU (Meteor Lake, arch='mtl', 112 EU) / torch 2.13.0+xpu / triton-xpu 3.7.2 / Windows 11. 20 iters mean, 3 warmups. 采集时后台有 MiniMax Music 3 任务在跑，绝对值偏高、倍数为准。",
+  "device": "Intel(R) Arc(TM) Graphics (xpu:0, integrated, 27 GB shared)",
+  "cases": {
+    "int8_linear_m256_k2048_n2048": {
+      "eager_ms": 14.958,
+      "triton_ms": 16.503,
+      "speedup": 0.91,
+      "max_abs_sample_diff": 0.0
+    },
+    "int8_linear_convrot_m256_k2048_n2048": {
+      "eager_ms": 13.896,
+      "triton_ms": 16.113,
+      "speedup": 0.86,
+      "max_abs_sample_diff": 0.0
+    },
+    "int8_linear_m1_k2048_n2048": {
+      "eager_ms": 8.963,
+      "triton_ms": 0.928,
+      "speedup": 9.66,
+      "max_abs_sample_diff": 0.0
+    },
+    "rms_adaln_256x2048": {
+      "eager_ms": 0.169,
+      "triton_ms": 0.368,
+      "speedup": 0.46
+    },
+    "quantize_int8_rowwise_bf16_256x2048": {
+      "triton_error": "Invalid SPIR-V module: uses extension 'SPV_INTEL_bfloat16_arithmetic' which were disabled by --spirv-ext"
+    }
+  },
+  "end_to_end": {
+    "model": "MiniMax Music 3 (int8 DiT + AR decoder)",
+    "clip_seconds": 30,
+    "ar_steps": 751,
+    "eager_s_per_it": 11.0,
+    "triton_s_per_it": 8.75,
+    "speedup": 1.26
+  }
+}
